@@ -24,10 +24,10 @@ class ModelTrainer(ABC):
         self.col_time = 'click_timestamp'
         self.col_label = 'label'
 
-    def _seek_features(self, df: pd.DataFrame) -> pd.DataFrame:
+    def _seek_features(self, df: pd.DataFrame, is_train: bool = True) -> pd.DataFrame:
         """调用 FeatureEngineer 计算特征"""
         if self.fe:
-            return self.fe.compute_real_time_features(df)
+            return self.fe.compute_real_time_features(df, is_train)
         return df
 
     def _prepare_data(self, df: pd.DataFrame, is_train: bool = True) -> pd.DataFrame:
@@ -36,7 +36,7 @@ class ModelTrainer(ABC):
         Ranking 任务必须按照 user_id (query) 排序
         """
         # 1. 计算特征
-        df = self._seek_features(df)
+        df = self._seek_features(df, is_train)
         
         # 2. 确定特征列 (仅在训练集确定一次)
         if is_train:

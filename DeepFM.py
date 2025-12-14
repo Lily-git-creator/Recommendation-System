@@ -31,7 +31,6 @@ class DeepFMTrainer(ModelTrainer):
             'user_click_cat_ratio',
             'article_words_count_rank', 
             'article_hist_ctr', 
-            'article_total_clicks',
             'region_avg_ctr',
             'timeliness', 
             'character',
